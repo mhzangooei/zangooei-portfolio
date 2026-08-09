@@ -1,24 +1,24 @@
-# Hossein Zangooei — Personal Website
+# Hossein Zangooei — Job-Focused Engineering Portfolio
 
-A dependency-free static portfolio website. It can be hosted on GitHub Pages, Cloudflare Pages, Netlify, Vercel, or any basic web host.
+Static portfolio for `zangooei.dev`, built with plain HTML/CSS/JavaScript.
 
-## Files
+## Highlights
+- Job-focused Senior Software Engineer positioning
+- C#/.NET, Java, backend/platform, IAM, cloud and CI/CD emphasis
+- Conceptual secure identity platform architecture (no proprietary implementation details)
+- Service-to-service terminology instead of B2B wording
+- Current agentic software / MCP-style tool-integration direction, clearly distinguished from historical experience
+- AI / multi-agent cancer-modeling video gallery
+- 15 publications and 1 patent highlighted
+- Responsive design; no build framework required
 
-- `index.html` — site content
-- `styles.css` — responsive visual design
-- `script.js` — theme toggle, mobile navigation, reveal animation
-- `assets/Hossein-Zangooei-Resume.pdf` — downloadable resume
-
-## Preview locally
-
-You can simply open `index.html` in a browser, or run a local web server:
+## Deploy
+Replace the current repository files with this package, then:
 
 ```bash
-python3 -m http.server 8000
+git add .
+git commit -m "Upgrade professional engineering portfolio"
+git push
 ```
 
-Then open `http://localhost:8000`.
-
-## Recommended domain
-
-`zangooei.dev` is a strong fit for a software engineering portfolio if it is available. Other good options: `zangooei.com`, `zangooei.io`, `zangooei.me`, and `zangooei.engineer`.
+Cloudflare Pages should redeploy automatically.

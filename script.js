@@ -1,33 +1,19 @@
-const root = document.documentElement;
-const themeToggle = document.querySelector('.theme-toggle');
-const navToggle = document.querySelector('.nav-toggle');
-const nav = document.querySelector('.site-nav');
 const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
 
-const storedTheme = localStorage.getItem('zangooei-theme');
-if (storedTheme === 'light' || storedTheme === 'dark') {
-  root.dataset.theme = storedTheme;
-}
-
-themeToggle?.addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next;
-  localStorage.setItem('zangooei-theme', next);
-});
-
+const navToggle = document.querySelector('.nav-toggle');
+const nav = document.querySelector('.main-nav');
 navToggle?.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   navToggle.setAttribute('aria-expanded', String(open));
 });
 
-document.querySelectorAll('.site-nav a').forEach((link) => {
+document.querySelectorAll('.main-nav a').forEach((link) => {
   link.addEventListener('click', () => {
     nav.classList.remove('open');
     navToggle?.setAttribute('aria-expanded', 'false');
   });
 });
-
-if (year) year.textContent = new Date().getFullYear();
 
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
@@ -38,8 +24,18 @@ if ('IntersectionObserver' in window) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.11 });
+  }, { threshold: 0.08 });
   revealItems.forEach((el) => observer.observe(el));
 } else {
   revealItems.forEach((el) => el.classList.add('visible'));
 }
+
+// Pause other videos when one starts so the gallery remains easy to use.
+const videos = [...document.querySelectorAll('video')];
+videos.forEach((video) => {
+  video.addEventListener('play', () => {
+    videos.forEach((other) => {
+      if (other !== video && !other.paused) other.pause();
+    });
+  });
+});
